@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Blue/Indigo Corporate Palette - OKLCH L C H */
+    --background: 0.98 0.005 250;
+    --foreground: 0.12 0.025 260;
+
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.025 260;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.025 260;
+
+    /* Deep navy primary */
+    --primary: 0.30 0.12 264;
+    --primary-foreground: 0.98 0.005 250;
+
+    /* Electric cobalt accent */
+    --brand-blue: 0.52 0.22 262;
+    --brand-indigo: 0.38 0.16 280;
+    --brand-cyan: 0.72 0.15 210;
+
+    --secondary: 0.94 0.015 260;
+    --secondary-foreground: 0.30 0.12 264;
+
+    --muted: 0.94 0.012 255;
+    --muted-foreground: 0.50 0.04 260;
+
+    --accent: 0.94 0.025 255;
+    --accent-foreground: 0.30 0.12 264;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.02 260;
+    --input: 0.88 0.02 260;
+    --ring: 0.52 0.22 262;
+
+    --chart-1: 0.52 0.22 262;
+    --chart-2: 0.60 0.18 210;
+    --chart-3: 0.38 0.16 280;
+    --chart-4: 0.72 0.15 210;
+    --chart-5: 0.646 0.222 41.116;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.52 0.22 262;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.22 0.09 272) 0%,
+      oklch(0.28 0.13 268) 30%,
+      oklch(0.35 0.15 258) 60%,
+      oklch(0.40 0.18 248) 100%
+    );
+  }
+
+  /* Section gradient accent */
+  .section-gradient {
+    background: linear-gradient(
+      180deg,
+      oklch(0.97 0.012 255) 0%,
+      oklch(0.98 0.005 250) 100%
+    );
+  }
+
+  /* Blue gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.52 0.22 262),
+      oklch(0.72 0.15 210)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Feature card hover */
+  .feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px oklch(0.52 0.22 262 / 0.15);
+  }
+
+  /* Use case card hover */
+  .usecase-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .usecase-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 32px oklch(0.30 0.12 264 / 0.2);
+  }
+
+  /* Dot grid pattern */
+  .dot-pattern {
+    background-image: radial-gradient(
+      circle,
+      oklch(1 0 0 / 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+  }
+
+  /* Diagonal wave divider */
+  .wave-divider {
+    clip-path: ellipse(120% 60% at 50% 100%);
+  }
+
+  /* Fade in animation */
+  .fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+
+  .opacity-0-init {
+    opacity: 0;
+  }
+
+  /* Navbar blur */
+  .navbar-scrolled {
+    background: oklch(1 0 0 / 0.92);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 24px oklch(0.30 0.12 264 / 0.08);
+  }
+
+  /* Pulse glow for CTA */
+  .glow-blue {
+    box-shadow: 0 0 0 0 oklch(0.52 0.22 262 / 0.4);
+    animation: pulseGlow 2.5s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 oklch(0.52 0.22 262 / 0.4); }
+    70% { box-shadow: 0 0 0 14px oklch(0.52 0.22 262 / 0); }
+    100% { box-shadow: 0 0 0 0 oklch(0.52 0.22 262 / 0); }
+  }
+}
